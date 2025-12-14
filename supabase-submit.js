@@ -64,8 +64,13 @@ async function submitToSupabase(formData) {
 
 // Handle form submission on final page
 document.addEventListener('DOMContentLoaded', () => {
-    // Check if we're on the final page (code6.html)
-    const isFinalPage = window.location.pathname.includes('code6.html');
+    // Check if we're on the final page (code6.html or code_final.html)
+    const isFinalPage = window.location.pathname.includes('code6.html') || window.location.pathname.includes('code_final.html');
+    
+    // Skip form submission on code_final.html (only show animation)
+    if (window.location.pathname.includes('code_final.html')) {
+        return;
+    }
     
     if (isFinalPage && typeof formCollector !== 'undefined') {
         // Collect final page data

@@ -73,7 +73,19 @@
       text-decoration: none;
       display: block;
     }
-  </style>
+    </style>
+<style>
+    /* Hide native select arrow completely */
+    select[name="last_relationship_ended"] {
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        appearance: none !important;
+        background-image: none !important;
+    }
+    select[name="last_relationship_ended"]::-ms-expand {
+        display: none !important;
+    }
+</style>
   </head>
 <body class="font-display bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark transition-colors duration-200">
 <script src="form-data-collector.js"></script>
@@ -104,27 +116,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 </script>
-<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl pb-24">
 <!-- Top Navigation -->
-<header class="sticky top-0 z-10 flex items-center bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md p-4 pb-2 justify-between">
-<button class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-text-main-light dark:text-text-main-dark">
+<header class="sticky top-0 z-50 flex items-center bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md p-4 pb-2 justify-between">
+<a href="code3.html" class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-text-main-light dark:text-text-main-dark no-underline">
 <span class="material-symbols-outlined text-[24px]">arrow_back</span>
-</button>
-<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Статус и Мечти</h2>
+</a>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Статус и Мечти</h2>
+<div class="flex size-10 items-center justify-end"></div>
 </header>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-3 px-6 pt-2 pb-6">
+<div class="flex gap-6 justify-between items-baseline">
+<p class="text-base font-bold leading-normal text-text-main-light dark:text-text-main-dark">Стъпка 3 от 8</p>
+<p class="text-primary text-sm font-bold">37%</p>
+</div>
+<div class="h-3 w-full rounded-full bg-[#e8cfd7] dark:bg-surface-dark overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500 ease-out shadow-[0_0_10px_rgba(242,54,116,0.5)]" style="width: 37%;"></div>
+</div>
+<p class="text-text-sec-light dark:text-text-sec-dark text-sm font-medium leading-normal italic text-right">Почти средата, не се отказвай 😉</p>
+</div>
 <!-- Main Scrollable Area -->
 <main class="flex-1 flex flex-col px-5 pb-24">
-<!-- Progress Bar -->
-<div class="flex flex-col gap-3 py-4">
-<div class="flex gap-6 justify-between items-baseline">
-<p class="text-text-main-light dark:text-text-main-dark text-sm font-bold leading-normal">Стъпка 3 от 8</p>
-<span class="text-xs font-medium text-text-sub-light dark:text-text-sub-dark bg-primary/10 px-2 py-0.5 rounded-full">37%</span>
-</div>
-<div class="h-2.5 w-full rounded-full bg-[#e8cfd7] dark:bg-white/10 overflow-hidden">
-<div class="h-full rounded-full bg-primary transition-all duration-500 ease-out" style="width: 37%;"></div>
-</div>
-<p class="text-text-sub-light dark:text-text-sub-dark text-xs font-normal leading-normal italic text-right">Почти средата, не се отказвай 😉</p>
-</div>
 <!-- Header Title -->
 <div class="py-4">
 <h2 class="text-2xl md:text-3xl font-extrabold leading-tight tracking-tight text-center mb-1">Никой не съди, само събираме данни.</h2>
@@ -132,38 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 <!-- Form Fields -->
 <div class="flex flex-col gap-8 mt-4">
-<!-- Question 1: Relationship Status -->
-<div class="flex flex-col gap-3">
-<div class="flex justify-between items-center px-1">
-<label class="text-base font-bold">Свободен електрон ли си?</label>
-<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark uppercase tracking-wider font-semibold bg-gray-100 dark:bg-white/5 px-2 py-1 rounded">Опция</span>
-</div>
-<div class="flex p-1 bg-white dark:bg-surface-dark rounded-full border border-gray-100 dark:border-white/5 shadow-sm">
-<label class="flex-1 cursor-pointer">
-<input checked="" class="peer sr-only" name="status" type="radio" value="yes"/>
-<div class="h-10 w-full rounded-full flex items-center justify-center text-sm font-medium text-text-sub-light dark:text-text-sub-dark transition-all duration-200 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md">
-                                Да
-                            </div>
-</label>
-<label class="flex-1 cursor-pointer">
-<input class="peer sr-only" name="status" type="radio" value="no"/>
-<div class="h-10 w-full rounded-full flex items-center justify-center text-sm font-medium text-text-sub-light dark:text-text-sub-dark transition-all duration-200 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md">
-                                Не
-                            </div>
-</label>
-<label class="flex-1 cursor-pointer">
-<input class="peer sr-only" name="status" type="radio" value="complicated"/>
-<div class="h-10 w-full rounded-full flex items-center justify-center text-sm font-medium text-text-sub-light dark:text-text-sub-dark transition-all duration-200 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md">
-                                Сложно е
-                            </div>
-</label>
-</div>
-</div>
-<!-- Question 2: Kids Counter -->
+<!-- Question 1: Kids Counter -->
 <div class="flex flex-col gap-3">
 <div class="flex justify-between items-center px-1">
 <label class="text-base font-bold">Имаш ли вече наследници?</label>
-<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark uppercase tracking-wider font-semibold bg-gray-100 dark:bg-white/5 px-2 py-1 rounded">Опция</span>
 </div>
 <div class="flex items-center justify-between bg-white dark:bg-surface-dark p-2 pr-4 rounded-full border border-gray-100 dark:border-white/5 shadow-sm">
 <button type="button" class="size-10 rounded-full flex items-center justify-center bg-background-light dark:bg-white/5 text-text-main-light dark:text-text-main-dark hover:bg-gray-200 dark:hover:bg-white/10 active:scale-95 transition-all" id="kids_decrease">
@@ -179,14 +164,13 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- Question 3: Last Relationship Date -->
 <div class="flex flex-col gap-3">
 <div class="flex justify-between items-center px-1">
-<label class="text-base font-bold">Кога приключи драмата?</label>
-<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark uppercase tracking-wider font-semibold bg-gray-100 dark:bg-white/5 px-2 py-1 rounded">Опция</span>
+<label class="text-base font-bold">Кога приключи последното ти разочарование?</label>
 </div>
 <div class="relative group">
 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
 <span class="material-symbols-outlined text-text-sub-light dark:text-text-sub-dark">calendar_month</span>
 </div>
-<select class="appearance-none w-full bg-white dark:bg-surface-dark text-text-main-light dark:text-text-main-dark border border-gray-100 dark:border-white/5 rounded-2xl py-3.5 pl-12 pr-10 text-sm font-medium focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-shadow shadow-sm cursor-pointer" name="last_relationship_ended">
+<select class="appearance-none w-full bg-white dark:bg-surface-dark text-text-main-light dark:text-text-main-dark border border-gray-100 dark:border-white/5 rounded-2xl py-3.5 pl-12 pr-12 text-sm font-medium focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-shadow shadow-sm cursor-pointer" name="last_relationship_ended" style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none;">
 <option disabled="" selected="" value="">Избери период...</option>
 <option value="1">Преди по-малко от месец (Опасно!)</option>
 <option value="2">Преди 1-3 месеца</option>
@@ -201,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="flex gap-2 items-start px-1">
 <span class="material-symbols-outlined text-primary text-[16px] mt-0.5">info</span>
 <p class="text-xs text-text-sub-light dark:text-text-sub-dark leading-tight">
-                            Дейвид съветва: <span class="text-primary font-medium">Трябва да е минало време (мин. 4 месеца)</span>, за да е чист терена.
+                            Дейвид съветва: Трябва да е минало време (мин. 4 месеца от последната ти връзка), за да е чист терена.
                         </p>
 </div>
 </div>
@@ -209,7 +193,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="flex flex-col gap-3">
 <div class="flex justify-between items-center px-1">
 <label class="text-base font-bold">Планове за малки Дейвид-чета?</label>
-<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark uppercase tracking-wider font-semibold bg-gray-100 dark:bg-white/5 px-2 py-1 rounded">Опция</span>
 </div>
 <div class="grid grid-cols-2 gap-3">
 <!-- Option 1 -->
@@ -257,10 +240,11 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 </main>
 <!-- Sticky Footer Action -->
-<div class="fixed bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-10 pointer-events-none max-w-md mx-auto">
-<a href="code5.html" class="pointer-events-auto w-full h-14 bg-primary hover:bg-primary/90 active:scale-[0.98] rounded-full flex items-center justify-center gap-2 text-white shadow-xl shadow-primary/25 transition-all duration-300 group no-underline">
-<span class="text-base font-bold tracking-wide">Напред към неизвестното</span>
-<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<div class="fixed bottom-0 left-0 right-0 p-6 pb-8 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-10 pointer-events-none max-w-md mx-auto z-40">
+<a href="code5.html" class="pointer-events-auto group w-full h-14 bg-primary text-white rounded-full font-bold text-lg shadow-[0_8px_20px_-6px_rgba(242,54,116,0.5)] hover:shadow-[0_12px_25px_-8px_rgba(242,54,116,0.6)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 relative overflow-hidden no-underline">
+<span class="relative z-10 text-base font-bold tracking-wide">Напред към неизвестното</span>
+<span class="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
 </a>
 </div>
 </div>

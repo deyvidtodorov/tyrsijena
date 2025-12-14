@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html class="light" lang="bg"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Последна Проверка - Стъпка 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f23674",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221016",
+              "surface-light": "#ffffff",
+              "surface-dark": "#2f1b22",
+              "text-main-light": "#1c0d12",
+              "text-main-dark": "#fcecee",
+              "text-sec-light": "#9b4b65",
+              "text-sec-dark": "#dcaebc",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "1rem", 
+              "lg": "1.5rem", 
+              "xl": "2rem", 
+              "2xl": "3rem",
+              "full": "9999px"
+            },
+            boxShadow: {
+                "soft": "0 4px 20px -2px rgba(242, 54, 116, 0.1)",
+                "inner-soft": "inset 0 2px 4px 0 rgba(0, 0, 0, 0.05)"
+            }
+          },
+        },
+      }
+    </script>
+<style>input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #f23674;
+            cursor: pointer;
+            margin-top: -8px; 
+            box-shadow: 0 2px 6px rgba(242, 54, 116, 0.4);
+            border: 2px solid white;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #e8cfd7;
+            border-radius: 999px;
+        }
+        .dark input[type=range]::-webkit-slider-runnable-track {
+            background: #4a2530;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main-light dark:text-text-main-dark antialiased transition-colors duration-200">
+<script src="form-data-collector.js"></script>
+<script>
+// Slider functionality
+document.addEventListener('DOMContentLoaded', () => {
+    // Sarcasm slider
+    const sarcasmSlider = document.getElementById('sarcasm-slider');
+    const sarcasmValue = document.getElementById('sarcasm-value');
+    
+    if (sarcasmSlider && sarcasmValue) {
+        const updateSarcasm = () => {
+            const value = parseInt(sarcasmSlider.value);
+            sarcasmValue.textContent = `${value}/10`;
+        };
+        
+        sarcasmSlider.addEventListener('input', updateSarcasm);
+        sarcasmSlider.addEventListener('change', updateSarcasm);
+        updateSarcasm();
+    }
+    
+    // Heart/Mind slider - update label position
+    const heartMindSlider = document.getElementById('heart-mind-slider');
+    const heartMindLabel = document.getElementById('heart-mind-label');
+    
+    if (heartMindSlider && heartMindLabel) {
+        const updateHeartMind = () => {
+            const value = parseInt(heartMindSlider.value);
+            if (value === 0) {
+                heartMindLabel.textContent = '❤️ Сърце';
+            } else if (value === 100) {
+                heartMindLabel.textContent = '🧠 Ум';
+            } else {
+                heartMindLabel.textContent = 'Микс';
+            }
+        };
+        
+        heartMindSlider.addEventListener('input', updateHeartMind);
+        heartMindSlider.addEventListener('change', updateHeartMind);
+        updateHeartMind();
+    }
+});
+</script>
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl pb-24">
+<header class="sticky top-0 z-50 flex items-center bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md p-4 pb-2 justify-between">
+<a href="code6.html" class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-text-main-light dark:text-text-main-dark no-underline">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</a>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Последна Проверка</h2>
+<div class="flex size-10 items-center justify-end"></div>
+</header>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-3 px-6 pt-2 pb-6">
+<div class="flex gap-6 justify-between items-baseline">
+<p class="text-base font-bold leading-normal text-text-main-light dark:text-text-main-dark">Стъпка 6 от 8</p>
+<p class="text-primary text-sm font-bold">75%</p>
+</div>
+<div class="h-3 w-full rounded-full bg-[#e8cfd7] dark:bg-surface-dark overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500 ease-out shadow-[0_0_10px_rgba(242,54,116,0.5)]" style="width: 75%;"></div>
+</div>
+<p class="text-text-sec-light dark:text-text-sec-dark text-sm font-medium leading-normal italic text-right">Почти финал... внимавай, сега става лично.</p>
+</div>
+<main class="flex-1 flex flex-col px-6 pb-32">
+<section class="animate-fade-in-up">
+<div class="flex items-center gap-2 px-2 mb-3">
+<span class="material-symbols-outlined text-primary">school</span>
+<h3 class="text-lg font-extrabold text-text-main-light dark:text-text-main-dark tracking-tight">
+                        Бърз тест по граматика
+                    </h3>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl shadow-soft dark:shadow-none border border-transparent dark:border-white/5">
+<p class="text-sm font-medium mb-4 text-text-sec-light dark:text-text-sec-dark">Кое е правилното изписване? <span class="text-primary text-xs ml-1">(No pressure)</span></p>
+<div class="flex flex-col gap-3">
+<label class="group relative flex items-center justify-between p-4 rounded-xl border border-gray-200 dark:border-white/10 cursor-pointer hover:border-primary/50 dark:hover:border-primary/50 transition-all bg-white dark:bg-white/5 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:checked]:shadow-sm">
+<span class="text-base font-medium text-text-main-light dark:text-text-main-dark group-has-[:checked]:text-primary">Вкъщи</span>
+<input class="peer invisible absolute" name="grammar_check" type="radio" value="correct"/>
+<div class="size-5 rounded-full border-2 border-gray-300 dark:border-gray-500 peer-checked:border-primary peer-checked:bg-primary transition-all flex items-center justify-center">
+<div class="size-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
+</div>
+</label>
+<label class="group relative flex items-center justify-between p-4 rounded-xl border border-gray-200 dark:border-white/10 cursor-pointer hover:border-primary/50 dark:hover:border-primary/50 transition-all bg-white dark:bg-white/5 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:checked]:shadow-sm">
+<span class="text-base font-medium text-text-main-light dark:text-text-main-dark group-has-[:checked]:text-primary">В къщи</span>
+<input class="peer invisible absolute" name="grammar_check" type="radio" value="wrong1"/>
+<div class="size-5 rounded-full border-2 border-gray-300 dark:border-gray-500 peer-checked:border-primary peer-checked:bg-primary transition-all flex items-center justify-center">
+<div class="size-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
+</div>
+</label>
+<label class="group relative flex items-center justify-between p-4 rounded-xl border border-gray-200 dark:border-white/10 cursor-pointer hover:border-primary/50 dark:hover:border-primary/50 transition-all bg-white dark:bg-white/5 has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:checked]:shadow-sm">
+<span class="text-base font-medium text-text-main-light dark:text-text-main-dark group-has-[:checked]:text-primary">Фкъщи (сериозно?)</span>
+<input class="peer invisible absolute" name="grammar_check" type="radio" value="wrong2"/>
+<div class="size-5 rounded-full border-2 border-gray-300 dark:border-gray-500 peer-checked:border-primary peer-checked:bg-primary transition-all flex items-center justify-center">
+<div class="size-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<section class="animate-fade-in-up" style="animation-delay: 100ms;">
+<div class="flex items-center gap-2 px-2 mb-3 mt-2">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<h3 class="text-lg font-extrabold text-text-main-light dark:text-text-main-dark tracking-tight">
+                        Личност &amp; Нагласа
+                    </h3>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl shadow-soft dark:shadow-none border border-transparent dark:border-white/5 flex flex-col gap-6">
+<div>
+<p class="text-sm font-medium mb-3 text-text-sec-light dark:text-text-sec-dark">Как реагираш на стрес?</p>
+<div class="flex flex-wrap gap-2">
+<label class="cursor-pointer">
+<input class="peer sr-only" name="stress" type="radio" value="panic"/>
+<span class="inline-block px-4 py-2 rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 text-sm text-text-main-light dark:text-text-main-dark peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition-all">
+                                    😫 Паника!
+                                </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="stress" type="radio" value="breathe"/>
+<span class="inline-block px-4 py-2 rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 text-sm text-text-main-light dark:text-text-main-dark peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition-all">
+                                    🧘‍♀️ Дишам дълбоко
+                                </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="stress" type="radio" value="list"/>
+<span class="inline-block px-4 py-2 rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 text-sm text-text-main-light dark:text-text-main-dark peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition-all">
+                                    📝 Правя списък
+                                </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="stress" type="radio" value="chocolate"/>
+<span class="inline-block px-4 py-2 rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 text-sm text-text-main-light dark:text-text-main-dark peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition-all">
+                                    🍫 Ям шоколад
+                                </span>
+</label>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<label class="text-sm font-medium text-text-sec-light dark:text-text-sec-dark">Ти си по-скоро...</label>
+</div>
+<div class="relative w-full h-6 flex items-center">
+<input class="w-full z-20" id="heart-mind-slider" max="100" min="0" step="50" type="range" value="50" name="heart_mind_balance"/>
+<div class="absolute w-full flex justify-between px-1 pointer-events-none top-4">
+<div class="w-0.5 h-1 bg-gray-300 dark:bg-gray-600"></div>
+<div class="w-0.5 h-1 bg-gray-300 dark:bg-gray-600"></div>
+<div class="w-0.5 h-1 bg-gray-300 dark:bg-gray-600"></div>
+</div>
+</div>
+<div class="flex justify-between mt-1 text-[10px] text-text-sec-light dark:text-text-sec-dark font-medium relative">
+<span>❤️ Сърце</span>
+<span class="absolute left-1/2 -translate-x-1/2 text-primary font-bold text-xs" id="heart-mind-label">Микс</span>
+<span>🧠 Ум</span>
+</div>
+</div>
+<div>
+<p class="text-sm font-medium mb-3 text-text-sec-light dark:text-text-sec-dark">Хората променят ли се наистина?</p>
+<select class="w-full h-12 px-4 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 text-text-main dark:text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Избери (бъди честен)</option>
+<option value="yes">Да, абсолютно</option>
+<option value="no">Не, никога</option>
+<option value="depends">Само ако искат много</option>
+<option value="fake">Те се преструват</option>
+</select>
+<div class="pointer-events-none absolute right-10 mt-[-2.2rem] flex items-center px-2 text-gray-500">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<section class="animate-fade-in-up" style="animation-delay: 200ms;">
+<div class="flex items-center justify-between px-2 mb-3 mt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">science</span>
+<h3 class="text-lg font-extrabold text-text-main-light dark:text-text-main-dark tracking-tight">
+                            Експеримент
+                        </h3>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl shadow-soft dark:shadow-none border border-transparent dark:border-white/5 flex flex-col gap-8">
+<div>
+<div class="flex justify-between mb-2">
+<label class="text-sm font-medium text-text-sec-light dark:text-text-sec-dark">Ниво на сарказъм</label>
+<span class="text-primary font-bold text-sm" id="sarcasm-value">8/10</span>
+</div>
+<div class="relative w-full h-6 flex items-center">
+<input class="w-full z-20" id="sarcasm-slider" max="10" min="1" type="range" value="8" name="sarcasm_level"/>
+<div class="absolute w-full flex justify-between px-1 pointer-events-none top-4">
+<div class="w-0.5 h-1 bg-gray-300 dark:bg-gray-600"></div>
+<div class="w-0.5 h-1 bg-gray-300 dark:bg-gray-600"></div>
+<div class="w-0.5 h-1 bg-gray-300 dark:bg-gray-600"></div>
+<div class="w-0.5 h-1 bg-gray-300 dark:bg-gray-600"></div>
+<div class="w-0.5 h-1 bg-gray-300 dark:bg-gray-600"></div>
+<div class="w-0.5 h-1 bg-gray-300 dark:bg-gray-600"></div>
+</div>
+</div>
+<div class="flex justify-between mt-1 text-[10px] text-text-sec-light dark:text-text-sec-dark font-medium">
+<span>Ангелче</span>
+<span>Д-р Хаус</span>
+</div>
+</div>
+<div>
+<p class="text-sm font-medium mb-3 text-text-sec-light dark:text-text-sec-dark">Избери по-малкото зло:</p>
+<div class="flex flex-col gap-3">
+<label class="group relative overflow-hidden rounded-xl border border-gray-200 dark:border-white/10 cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="sr-only" name="wyr" type="radio" value="late_calm"/>
+<div class="absolute inset-0 bg-primary/5 opacity-0 has-[:checked]:opacity-100 transition-opacity"></div>
+<div class="relative p-4 flex items-center gap-3">
+<div class="size-10 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🐌</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-text-main-light dark:text-text-main-dark has-[:checked]:text-primary">Закъснял, но спокоен</p>
+<p class="text-xs text-text-sec-light dark:text-text-sec-dark">"Ще стигна когато стигна."</p>
+</div>
+<div class="relative size-6 rounded-full has-[:checked]:bg-primary transition-all flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[16px] opacity-0 has-[:checked]:opacity-100 transition-opacity">check</span>
+</div>
+</div>
+</label>
+<label class="group relative overflow-hidden rounded-xl border border-gray-200 dark:border-white/10 cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="sr-only" name="wyr" type="radio" value="early_stressed"/>
+<div class="absolute inset-0 bg-primary/5 opacity-0 has-[:checked]:opacity-100 transition-opacity"></div>
+<div class="relative p-4 flex items-center gap-3">
+<div class="size-10 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">⚡️</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-text-main-light dark:text-text-main-dark has-[:checked]:text-primary">Подранил и стресиран</p>
+<p class="text-xs text-text-sec-light dark:text-text-sec-dark">"Там съм от 15 минути!"</p>
+</div>
+<div class="relative size-6 rounded-full has-[:checked]:bg-primary transition-all flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[16px] opacity-0 has-[:checked]:opacity-100 transition-opacity">check</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<div>
+<p class="text-sm font-medium mb-3 text-text-sec-light dark:text-text-sec-dark">Тишината за теб е...</p>
+<div class="flex gap-2 w-full">
+<label class="flex-1 cursor-pointer group">
+<input class="peer sr-only" name="silence_feeling" type="radio" value="gold"/>
+<div class="py-3 px-2 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 hover:bg-primary hover:text-white hover:border-primary transition-all text-sm font-medium text-text-main-light dark:text-text-main-dark peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary flex flex-col items-center justify-center text-center">
+<span class="block text-lg mb-1 group-hover:scale-110 transition-transform">✨</span>
+                                Злато
+                            </div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input class="peer sr-only" name="silence_feeling" type="radio" value="awkward"/>
+<div class="py-3 px-2 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 hover:bg-primary hover:text-white hover:border-primary transition-all text-sm font-medium text-text-main-light dark:text-text-main-dark peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary flex flex-col items-center justify-center text-center">
+<span class="block text-lg mb-1 group-hover:scale-110 transition-transform">👀</span>
+                                Неловка
+                            </div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input class="peer sr-only" name="silence_feeling" type="radio" value="boring"/>
+<div class="py-3 px-2 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 hover:bg-primary hover:text-white hover:border-primary transition-all text-sm font-medium text-text-main-light dark:text-text-main-dark peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary flex flex-col items-center justify-center text-center">
+<span class="block text-lg mb-1 group-hover:scale-110 transition-transform">🗣</span>
+                                Скучна
+                            </div>
+</label>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button Area -->
+<div class="fixed bottom-0 left-0 right-0 p-6 pb-8 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pointer-events-none max-w-md mx-auto z-40">
+<a href="code8.html" class="pointer-events-auto group w-full h-14 bg-primary text-white rounded-full font-bold text-lg shadow-[0_8px_20px_-6px_rgba(242,54,116,0.5)] hover:shadow-[0_12px_25px_-8px_rgba(242,54,116,0.6)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 relative overflow-hidden no-underline">
+<span class="relative z-10">Напред</span>
+<span class="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+</a>
+</div>
+</div>
+</body></html>

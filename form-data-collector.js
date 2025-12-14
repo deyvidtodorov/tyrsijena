@@ -59,6 +59,22 @@ class FormDataCollector {
             this.data.age = parseInt(ageInput.value) || null;
         }
 
+        // Special handling for range sliders
+        const heartMindSlider = document.getElementById('heart-mind-slider');
+        if (heartMindSlider && heartMindSlider.value) {
+            this.data.heart_mind_balance = parseInt(heartMindSlider.value) || null;
+        }
+
+        const sarcasmSlider = document.getElementById('sarcasm-slider');
+        if (sarcasmSlider && sarcasmSlider.value) {
+            this.data.sarcasm_level = parseInt(sarcasmSlider.value) || null;
+        }
+
+        const loyaltySlider = document.getElementById('loyalty-slider');
+        if (loyaltySlider && loyaltySlider.value) {
+            this.data.loyalty_level = parseInt(loyaltySlider.value) || null;
+        }
+
         this.saveData();
     }
 
@@ -77,6 +93,21 @@ class FormDataCollector {
     prepareForSubmission() {
         const data = { ...this.data };
         
+        // Map form field names to database column names
+        const fieldMapping = {
+            'family': 'family_plans',           // Form uses 'family', DB uses 'family_plans'
+            'status': 'relationship_status'      // Form uses 'status', DB uses 'relationship_status'
+        };
+        
+        // Apply field name mapping
+        Object.keys(fieldMapping).forEach(formField => {
+            if (data[formField] !== undefined) {
+                const dbField = fieldMapping[formField];
+                data[dbField] = data[formField];
+                delete data[formField]; // Remove old field name
+            }
+        });
+        
         // Convert string numbers to integers
         if (data.age !== undefined && data.age !== null && data.age !== '') {
             data.age = parseInt(data.age);
@@ -94,6 +125,25 @@ class FormDataCollector {
             data.kids_count = parseInt(data.kids_count) || 0;
         } else {
             data.kids_count = 0;
+        }
+
+        // Convert range slider values to integers
+        if (data.heart_mind_balance !== undefined && data.heart_mind_balance !== null && data.heart_mind_balance !== '') {
+            data.heart_mind_balance = parseInt(data.heart_mind_balance);
+        } else {
+            data.heart_mind_balance = null;
+        }
+
+        if (data.sarcasm_level !== undefined && data.sarcasm_level !== null && data.sarcasm_level !== '') {
+            data.sarcasm_level = parseInt(data.sarcasm_level);
+        } else {
+            data.sarcasm_level = null;
+        }
+
+        if (data.loyalty_level !== undefined && data.loyalty_level !== null && data.loyalty_level !== '') {
+            data.loyalty_level = parseInt(data.loyalty_level);
+        } else {
+            data.loyalty_level = null;
         }
         
         // Convert boolean strings to actual booleans

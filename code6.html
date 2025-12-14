@@ -62,27 +62,25 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="form-data-collector.js"></script>
 <script src="supabase-submit.js"></script>
-<div class="relative flex min-h-screen w-full flex-col overflow-hidden pb-24 mx-auto max-w-md bg-background-light dark:bg-background-dark shadow-2xl">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl pb-24">
 <!-- Top App Bar -->
-<div class="sticky top-0 z-20 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between">
-<button class="text-text-main dark:text-white flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<header class="sticky top-0 z-50 flex items-center bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md p-4 pb-2 justify-between">
+<a href="code5.html" class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-text-main dark:text-white no-underline">
 <span class="material-symbols-outlined text-[24px]">arrow_back</span>
-</button>
-<h2 class="text-text-main dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Стъпка 5/8</h2>
-<button class="flex h-12 items-center justify-end px-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
-<p class="text-text-muted dark:text-primary/80 text-base font-bold leading-normal tracking-[0.015em] shrink-0">Отказ</p>
-</button>
-</div>
+</a>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center text-text-main dark:text-white">Твоята Енергия</h2>
+<div class="flex size-10 items-center justify-end"></div>
+</header>
 <!-- Progress Bar -->
 <div class="flex flex-col gap-3 px-6 pt-2 pb-6">
-<div class="flex gap-6 justify-between items-end">
-<p class="text-text-main dark:text-white text-base font-bold leading-normal">Почти сме там...</p>
-<span class="text-xs font-semibold text-primary">62%</span>
+<div class="flex gap-6 justify-between items-baseline">
+<p class="text-base font-bold leading-normal text-text-main dark:text-white">Стъпка 5 от 8</p>
+<p class="text-primary text-sm font-bold">62%</p>
 </div>
 <div class="h-3 w-full rounded-full bg-[#e8cfd7] dark:bg-surface-dark overflow-hidden">
 <div class="h-full rounded-full bg-primary transition-all duration-500 ease-out shadow-[0_0_10px_rgba(242,54,116,0.5)]" style="width: 62%;"></div>
 </div>
-<p class="text-text-muted dark:text-white/60 text-sm font-medium leading-normal italic">Не се отказвай, Дейвид чака.</p>
+<p class="text-text-sec-light dark:text-text-sec-dark text-sm font-medium leading-normal italic text-right">Не се отказвай, Дейвид чака.</p>
 </div>
 <!-- Headline & Intro -->
 <div class="px-6 pb-2">
@@ -105,7 +103,7 @@
 <p class="text-text-muted dark:text-white/60 text-sm font-medium mt-0.5">Дизайнери с предимство</p>
 </div>
 <div class="relative flex items-center justify-center">
-<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-0 focus:ring-offset-0" name="is_artistic" type="checkbox"/>
+<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-2 focus:ring-primary focus:ring-offset-0" name="is_artistic" type="checkbox"/>
 <span class="material-symbols-outlined absolute pointer-events-none text-white text-[18px] opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
 </div>
 </label>
@@ -119,7 +117,7 @@
 <p class="text-text-muted dark:text-white/60 text-sm font-medium mt-0.5">Adele е топ</p>
 </div>
 <div class="relative flex items-center justify-center">
-<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-0 focus:ring-offset-0" name="loves_romantic_music" type="checkbox"/>
+<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-2 focus:ring-primary focus:ring-offset-0" name="loves_romantic_music" type="checkbox"/>
 <span class="material-symbols-outlined absolute pointer-events-none text-white text-[18px] opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
 </div>
 </label>
@@ -133,7 +131,7 @@
 <p class="text-text-muted dark:text-white/60 text-sm font-medium mt-0.5">Естествено или не...</p>
 </div>
 <div class="relative flex items-center justify-center">
-<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-0 focus:ring-offset-0" name="is_blonde" type="checkbox"/>
+<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-2 focus:ring-primary focus:ring-offset-0" name="is_blonde" type="checkbox"/>
 <span class="material-symbols-outlined absolute pointer-events-none text-white text-[18px] opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
 </div>
 </label>
@@ -147,32 +145,20 @@
 <p class="text-text-muted dark:text-white/60 text-sm font-medium mt-0.5">Трябва ни четвърти</p>
 </div>
 <div class="relative flex items-center justify-center">
-<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-0 focus:ring-offset-0" name="plays_belot" type="checkbox"/>
+<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-2 focus:ring-primary focus:ring-offset-0" name="plays_belot" type="checkbox"/>
 <span class="material-symbols-outlined absolute pointer-events-none text-white text-[18px] opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
 </div>
 </label>
-<!-- Social Media Input -->
-<div class="mt-4">
-<label class="mb-2 block text-sm font-bold text-text-main dark:text-white ml-1" for="social-link">Линк към Инстаграм / Фейсбук</label>
-<div class="relative">
-<div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-text-muted dark:text-white/40">
-<span class="material-symbols-outlined">link</span>
-</div>
-<input class="block w-full rounded-xl border-none bg-surface-light dark:bg-surface-dark py-4 pl-12 pr-4 text-text-main dark:text-white placeholder:text-text-muted/60 dark:placeholder:text-white/30 focus:ring-2 focus:ring-primary shadow-sm" id="social-link" name="social_media_url" placeholder="https://instagram.com/..." type="url"/>
-</div>
-<p class="mt-2 text-xs text-text-muted dark:text-white/50 ml-1">
-                    *Stalking purposes only... шегувам се.
-                </p>
-</div>
 <!-- Bottom spacing to ensure content isn't hidden by fixed footer -->
 <div class="h-8"></div>
 </div>
 <!-- Sticky Footer -->
-<div class="fixed bottom-0 left-0 right-0 z-10 w-full max-w-md mx-auto p-4 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-8">
-<button type="button" id="submit-form" class="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-4 px-6 text-white shadow-lg shadow-primary/30 transition-transform active:scale-[0.98] hover:bg-primary-hover">
-<span class="text-lg font-bold tracking-wide">Завърши теста</span>
-<span class="material-symbols-outlined">check_circle</span>
-</button>
+<div class="fixed bottom-0 left-0 right-0 z-40 w-full max-w-md mx-auto p-6 pb-8 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-10 pointer-events-none">
+<a href="code7.html" class="pointer-events-auto group w-full h-14 bg-primary text-white rounded-full font-bold text-lg shadow-[0_8px_20px_-6px_rgba(242,54,116,0.5)] hover:shadow-[0_12px_25px_-8px_rgba(242,54,116,0.6)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 relative overflow-hidden no-underline">
+<span class="relative z-10 text-lg font-bold tracking-wide">Напред</span>
+<span class="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+</a>
 </div>
 </div>
 </body></html>

@@ -37,7 +37,7 @@
     </script>
 <style>
         /* Custom range slider styling */
-        input[type=range]::-webkit-slider-thumb {
+        .age-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             height: 24px;
             width: 24px;
@@ -46,16 +46,44 @@
             cursor: pointer;
             margin-top: -10px;
             box-shadow: 0 2px 6px rgba(242, 54, 116, 0.4);
+            transition: transform 0.2s;
         }
-        input[type=range]::-webkit-slider-runnable-track {
+        .age-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        .age-slider::-moz-range-thumb {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #f23674;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(242, 54, 116, 0.4);
+        }
+        .age-slider::-webkit-slider-runnable-track {
             width: 100%;
             height: 4px;
             cursor: pointer;
             background: #e8cfd7;
             border-radius: 2px;
         }
-        .dark input[type=range]::-webkit-slider-runnable-track {
+        .dark .age-slider::-webkit-slider-runnable-track {
             background: #4a2430;
+        }
+        .age-slider::-moz-range-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e8cfd7;
+            border-radius: 2px;
+        }
+        .dark .age-slider::-moz-range-track {
+            background: #4a2430;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
         }
     </style>
 <style>
@@ -70,29 +98,85 @@
   </head>
 <body class="bg-background-light dark:bg-background-dark font-display antialiased text-text-main-light dark:text-text-main-dark transition-colors duration-200">
 <script src="form-data-collector.js"></script>
-<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<script>
+// Age slider functionality with validation
+document.addEventListener('DOMContentLoaded', () => {
+    const ageSlider = document.getElementById('age');
+    const ageDisplay = document.getElementById('age-display');
+    const ageWarning = document.getElementById('age-warning');
+    const ageWarningOld = document.getElementById('age-warning-old');
+    
+    if (ageSlider && ageDisplay) {
+        // Update display on change
+        const updateAge = () => {
+            let age = parseInt(ageSlider.value);
+            
+            let showWarning = false;
+            
+            // Enforce limits and show warnings
+            if (age < 18) {
+                age = 18;
+                ageSlider.value = 18;
+                showWarning = true;
+                if (ageWarning) {
+                    ageWarning.classList.remove('hidden');
+                    setTimeout(() => {
+                        if (ageWarning) ageWarning.classList.add('hidden');
+                    }, 4000);
+                }
+                if (ageWarningOld) ageWarningOld.classList.add('hidden');
+            } else if (age > 30) {
+                age = 30;
+                ageSlider.value = 30;
+                showWarning = true;
+                if (ageWarningOld) {
+                    ageWarningOld.classList.remove('hidden');
+                    setTimeout(() => {
+                        if (ageWarningOld) ageWarningOld.classList.add('hidden');
+                    }, 4000);
+                }
+                if (ageWarning) ageWarning.classList.add('hidden');
+            } else {
+                if (ageWarning) ageWarning.classList.add('hidden');
+                if (ageWarningOld) ageWarningOld.classList.add('hidden');
+            }
+            
+            ageDisplay.textContent = age;
+            
+            // Add shake animation if warning shown
+            if (showWarning) {
+                ageSlider.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    ageSlider.style.animation = '';
+                }, 500);
+            }
+        };
+        
+        ageSlider.addEventListener('input', updateAge);
+        ageSlider.addEventListener('change', updateAge);
+        
+        // Initial display
+        updateAge();
+    }
+});
+</script>
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl pb-24">
 <!-- TopAppBar -->
-<header class="sticky top-0 z-50 flex items-center bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm p-4 pb-2 justify-between">
-<div class="flex size-12 shrink-0 items-center justify-start text-text-main-light dark:text-text-main-dark cursor-pointer">
-<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
-</div>
-<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center truncate">
-                Дейвид търси жена
-            </h2>
-<div class="flex w-12 items-center justify-end">
-<button class="text-text-sec-light dark:text-text-sec-dark text-sm font-bold leading-normal tracking-[0.015em] shrink-0 hover:text-primary transition-colors">
-                    Help
-                </button>
-</div>
+<header class="sticky top-0 z-50 flex items-center bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md p-4 pb-2 justify-between">
+<a href="code.html" class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-text-main-light dark:text-text-main-dark no-underline">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</a>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Дейвид търси жена</h2>
+<div class="flex size-10 items-center justify-end"></div>
 </header>
 <!-- ProgressBar -->
 <div class="flex flex-col gap-3 px-6 pt-2 pb-6">
 <div class="flex gap-6 justify-between items-baseline">
-<p class="text-base font-bold leading-normal">Стъпка 1 от 8</p>
+<p class="text-base font-bold leading-normal text-text-main-light dark:text-text-main-dark">Стъпка 1 от 8</p>
 <p class="text-primary text-sm font-bold">12%</p>
 </div>
-<div class="h-3 w-full rounded-full bg-primary-dim dark:bg-primary-dim-dark overflow-hidden">
-<div class="h-full rounded-full bg-primary transition-all duration-500 ease-out" style="width: 12.5%;"></div>
+<div class="h-3 w-full rounded-full bg-[#e8cfd7] dark:bg-surface-dark overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500 ease-out shadow-[0_0_10px_rgba(242,54,116,0.5)]" style="width: 12.5%;"></div>
 </div>
 <p class="text-text-sec-light dark:text-text-sec-dark text-sm font-medium leading-normal italic text-right">
                 "Едва сега започваме..."
@@ -117,41 +201,31 @@
 <label class="text-base font-bold leading-normal flex-1">
                             Години
                             <span class="block text-xs font-medium text-text-sec-light dark:text-text-sec-dark mt-1">
-                                (Силно препоръчително: 22-26, но сме гъвкави... донякъде)
+                                (Възраст: 18-30 години)
                             </span>
-</label>
+                        </label>
 <span class="material-symbols-outlined text-primary/50">cake</span>
 </div>
 <div class="pt-4 pb-2">
-<!-- Age Input (Hidden for form submission) -->
-<input type="number" name="age" id="age" min="18" max="100" class="sr-only" />
-<!-- Visual representation of a range slider for specific age preference -->
-<div class="relative h-12 w-full select-none">
-<div class="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-1.5 rounded-full bg-primary-dim dark:bg-primary-dim-dark"></div>
-<!-- Active Range Bar -->
-<div class="absolute top-1/2 left-[20%] right-[30%] -translate-y-1/2 h-1.5 rounded-full bg-primary opacity-30"></div>
-<!-- Recommended Range Bar (Stronger) -->
-<div class="absolute top-1/2 left-[35%] right-[55%] -translate-y-1/2 h-1.5 rounded-full bg-primary shadow-[0_0_10px_rgba(242,54,116,0.5)]"></div>
-<!-- Thumb 1 -->
-<div class="absolute top-1/2 left-[35%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group cursor-pointer" onclick="document.getElementById('age').value = 22">
-<div class="size-6 rounded-full bg-surface-light dark:bg-surface-dark border-4 border-primary shadow-md transition-transform group-hover:scale-110"></div>
-<span class="text-xs font-bold mt-1">22</span>
+<!-- Age Slider -->
+<input type="range" name="age" id="age" min="18" max="30" value="24" class="w-full h-2 bg-primary-dim dark:bg-primary-dim-dark rounded-lg appearance-none cursor-pointer age-slider" />
+<div class="flex justify-between items-center mt-4">
+<span class="text-xs font-bold text-text-sec-light dark:text-text-sec-dark">18</span>
+<span class="text-lg font-bold text-primary" id="age-display">24</span>
+<span class="text-xs font-bold text-text-sec-light dark:text-text-sec-dark">30</span>
 </div>
-<!-- Thumb 2 -->
-<div class="absolute top-1/2 left-[45%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group cursor-pointer z-10" onclick="document.getElementById('age').value = 24">
-<div class="size-7 rounded-full bg-primary shadow-lg ring-4 ring-primary/20 transition-transform group-hover:scale-110"></div>
-<span class="text-sm font-bold text-primary -mt-8 mb-2 bg-surface-light dark:bg-surface-dark px-2 py-0.5 rounded-md shadow-sm">24</span>
-</div>
-<!-- Thumb 3 -->
-<div class="absolute top-1/2 left-[55%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group cursor-pointer" onclick="document.getElementById('age').value = 26">
-<div class="size-6 rounded-full bg-surface-light dark:bg-surface-dark border-4 border-primary shadow-md transition-transform group-hover:scale-110"></div>
-<span class="text-xs font-bold mt-1">26</span>
+<!-- Age Validation Messages -->
+<div id="age-warning" class="hidden mt-4 p-3 rounded-xl bg-red-100 dark:bg-red-900/30 border border-red-200 dark:border-red-700/50 animate-pulse">
+<div class="flex items-center gap-2">
+<span class="text-2xl animate-bounce">🔒</span>
+<span class="text-sm font-bold text-red-800 dark:text-red-200">Съжалявам, но под 18 е незаконно! Дейвид не е престъпник. 😅</span>
 </div>
 </div>
-<div class="flex justify-between text-[10px] font-medium text-text-sec-light dark:text-text-sec-dark mt-4 px-1 uppercase tracking-wider">
-<span>Твърде млада</span>
-<span>Златната среда</span>
-<span>Опитна</span>
+<div id="age-warning-old" class="hidden mt-4 p-3 rounded-xl bg-orange-100 dark:bg-orange-900/30 border border-orange-200 dark:border-orange-700/50 animate-pulse">
+<div class="flex items-center gap-2">
+<span class="text-2xl animate-bounce">👵</span>
+<span class="text-sm font-bold text-orange-800 dark:text-orange-200">Над 30? Може би търсиш по-зрял мъж? Дейвид е все още млад дух! 😄</span>
+</div>
 </div>
 </div>
 </div>
@@ -221,8 +295,8 @@
 </div>
 </div>
 <!-- Sticky Footer -->
-<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-12 z-40 pointer-events-none">
-<div class="pointer-events-auto max-w-lg mx-auto">
+<div class="fixed bottom-0 left-0 right-0 p-6 pb-8 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-12 z-40 pointer-events-none max-w-md mx-auto">
+<div class="pointer-events-auto">
 <a href="code3.html" class="group w-full h-14 bg-primary text-white rounded-full font-bold text-lg shadow-[0_8px_20px_-6px_rgba(242,54,116,0.5)] hover:shadow-[0_12px_25px_-8px_rgba(242,54,116,0.6)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 relative overflow-hidden no-underline">
 <span class="relative z-10">Напред</span>
 <span class="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform">arrow_forward</span>
@@ -234,9 +308,6 @@
 </div>
 </div>
 </div>
-<!-- Decorative background blobs -->
-<div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[30%] rounded-full bg-primary/5 blur-[80px]"></div>
-<div class="absolute bottom-[-5%] left-[-10%] w-[60%] h-[40%] rounded-full bg-primary/5 blur-[100px]"></div>
+</main>
 </div>
 </body></html>
