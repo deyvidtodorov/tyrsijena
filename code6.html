@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="light" lang="bg"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Твоята Енергия - Дейвид търси жена</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f23674",
+              "primary-hover": "#d6205b",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221016",
+              "surface-light": "#ffffff",
+              "surface-dark": "#2f1b22",
+              "text-main": "#1c0d12",
+              "text-muted": "#9b4b65",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar hide for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    .no-underline {
+      text-decoration: none;
+      display: block;
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-main dark:text-white antialiased transition-colors duration-200">
+<!-- Supabase JS Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="form-data-collector.js"></script>
+<script src="supabase-submit.js"></script>
+<div class="relative flex min-h-screen w-full flex-col overflow-hidden pb-24 mx-auto max-w-md bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-20 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between">
+<button class="text-text-main dark:text-white flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-text-main dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Стъпка 5/8</h2>
+<button class="flex h-12 items-center justify-end px-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<p class="text-text-muted dark:text-primary/80 text-base font-bold leading-normal tracking-[0.015em] shrink-0">Отказ</p>
+</button>
+</div>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-3 px-6 pt-2 pb-6">
+<div class="flex gap-6 justify-between items-end">
+<p class="text-text-main dark:text-white text-base font-bold leading-normal">Почти сме там...</p>
+<span class="text-xs font-semibold text-primary">62%</span>
+</div>
+<div class="h-3 w-full rounded-full bg-[#e8cfd7] dark:bg-surface-dark overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500 ease-out shadow-[0_0_10px_rgba(242,54,116,0.5)]" style="width: 62%;"></div>
+</div>
+<p class="text-text-muted dark:text-white/60 text-sm font-medium leading-normal italic">Не се отказвай, Дейвид чака.</p>
+</div>
+<!-- Headline & Intro -->
+<div class="px-6 pb-2">
+<h1 class="text-text-main dark:text-white tracking-tight text-[32px] font-extrabold leading-[1.1] text-left mb-3">
+                Твоята Аура &amp; <br/><span class="text-primary">Бонус Точки</span>
+</h1>
+<p class="text-text-main dark:text-white/90 text-base font-normal leading-relaxed">
+                Всичко тук е по желание, но носи допълнителни точки в сърцето на Дейвид.
+            </p>
+</div>
+<!-- Checklist Form -->
+<div class="flex flex-col gap-4 px-6 pt-6">
+<!-- Checklist Item 1 -->
+<label class="group relative flex items-center gap-4 p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-transparent dark:border-white/5 shadow-sm hover:shadow-md hover:border-primary/20 transition-all cursor-pointer">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div class="flex-1">
+<p class="text-text-main dark:text-white text-base font-bold leading-tight">Артистична душа</p>
+<p class="text-text-muted dark:text-white/60 text-sm font-medium mt-0.5">Дизайнери с предимство</p>
+</div>
+<div class="relative flex items-center justify-center">
+<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-0 focus:ring-offset-0" name="is_artistic" type="checkbox"/>
+<span class="material-symbols-outlined absolute pointer-events-none text-white text-[18px] opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+</div>
+</label>
+<!-- Checklist Item 2 -->
+<label class="group relative flex items-center gap-4 p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-transparent dark:border-white/5 shadow-sm hover:shadow-md hover:border-primary/20 transition-all cursor-pointer">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">queue_music</span>
+</div>
+<div class="flex-1">
+<p class="text-text-main dark:text-white text-base font-bold leading-tight">Романтична музика</p>
+<p class="text-text-muted dark:text-white/60 text-sm font-medium mt-0.5">Adele е топ</p>
+</div>
+<div class="relative flex items-center justify-center">
+<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-0 focus:ring-offset-0" name="loves_romantic_music" type="checkbox"/>
+<span class="material-symbols-outlined absolute pointer-events-none text-white text-[18px] opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+</div>
+</label>
+<!-- Checklist Item 3 -->
+<label class="group relative flex items-center gap-4 p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-transparent dark:border-white/5 shadow-sm hover:shadow-md hover:border-primary/20 transition-all cursor-pointer">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">face_3</span>
+</div>
+<div class="flex-1">
+<p class="text-text-main dark:text-white text-base font-bold leading-tight">Руса съм</p>
+<p class="text-text-muted dark:text-white/60 text-sm font-medium mt-0.5">Естествено или не...</p>
+</div>
+<div class="relative flex items-center justify-center">
+<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-0 focus:ring-offset-0" name="is_blonde" type="checkbox"/>
+<span class="material-symbols-outlined absolute pointer-events-none text-white text-[18px] opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+</div>
+</label>
+<!-- Checklist Item 4 -->
+<label class="group relative flex items-center gap-4 p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-transparent dark:border-white/5 shadow-sm hover:shadow-md hover:border-primary/20 transition-all cursor-pointer">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">style</span>
+</div>
+<div class="flex-1">
+<p class="text-text-main dark:text-white text-base font-bold leading-tight">Играя белот</p>
+<p class="text-text-muted dark:text-white/60 text-sm font-medium mt-0.5">Трябва ни четвърти</p>
+</div>
+<div class="relative flex items-center justify-center">
+<input class="peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 border-[#e8cfd7] dark:border-white/20 transition-all checked:border-primary checked:bg-primary hover:border-primary focus:ring-0 focus:ring-offset-0" name="plays_belot" type="checkbox"/>
+<span class="material-symbols-outlined absolute pointer-events-none text-white text-[18px] opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+</div>
+</label>
+<!-- Social Media Input -->
+<div class="mt-4">
+<label class="mb-2 block text-sm font-bold text-text-main dark:text-white ml-1" for="social-link">Линк към Инстаграм / Фейсбук</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-text-muted dark:text-white/40">
+<span class="material-symbols-outlined">link</span>
+</div>
+<input class="block w-full rounded-xl border-none bg-surface-light dark:bg-surface-dark py-4 pl-12 pr-4 text-text-main dark:text-white placeholder:text-text-muted/60 dark:placeholder:text-white/30 focus:ring-2 focus:ring-primary shadow-sm" id="social-link" name="social_media_url" placeholder="https://instagram.com/..." type="url"/>
+</div>
+<p class="mt-2 text-xs text-text-muted dark:text-white/50 ml-1">
+                    *Stalking purposes only... шегувам се.
+                </p>
+</div>
+<!-- Bottom spacing to ensure content isn't hidden by fixed footer -->
+<div class="h-8"></div>
+</div>
+<!-- Sticky Footer -->
+<div class="fixed bottom-0 left-0 right-0 z-10 w-full max-w-md mx-auto p-4 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-8">
+<button type="button" id="submit-form" class="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-4 px-6 text-white shadow-lg shadow-primary/30 transition-transform active:scale-[0.98] hover:bg-primary-hover">
+<span class="text-lg font-bold tracking-wide">Завърши теста</span>
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+</div>
+</div>
+</body></html>

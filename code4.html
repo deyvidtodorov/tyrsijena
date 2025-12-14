@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="bg"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Статус и Мечти</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f23674",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221016",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d1b22",
+                        "text-main-light": "#1c0d12",
+                        "text-main-dark": "#fcf8f9",
+                        "text-sub-light": "#9b4b65",
+                        "text-sub-dark": "#dcbcc6",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "3rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Custom radio input styling hack */
+        .card-radio:checked + div {
+            border-color: #f23674;
+            background-color: rgba(242, 54, 116, 0.05);
+            color: #f23674;
+        }
+        .card-radio:checked + div .icon-box {
+            background-color: #f23674;
+            color: white;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    .no-underline {
+      text-decoration: none;
+      display: block;
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark transition-colors duration-200">
+<script src="form-data-collector.js"></script>
+<script>
+// Kids counter functionality
+document.addEventListener('DOMContentLoaded', () => {
+    const kidsCountInput = document.getElementById('kids_count');
+    const kidsDisplay = document.getElementById('kids_display');
+    const decreaseBtn = document.getElementById('kids_decrease');
+    const increaseBtn = document.getElementById('kids_increase');
+    
+    if (decreaseBtn && increaseBtn && kidsCountInput && kidsDisplay) {
+        decreaseBtn.addEventListener('click', () => {
+            let count = parseInt(kidsCountInput.value) || 0;
+            if (count > 0) {
+                count--;
+                kidsCountInput.value = count;
+                kidsDisplay.textContent = count;
+            }
+        });
+        
+        increaseBtn.addEventListener('click', () => {
+            let count = parseInt(kidsCountInput.value) || 0;
+            count++;
+            kidsCountInput.value = count;
+            kidsDisplay.textContent = count;
+        });
+    }
+});
+</script>
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-10 flex items-center bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md p-4 pb-2 justify-between">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-text-main-light dark:text-text-main-dark">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Статус и Мечти</h2>
+</header>
+<!-- Main Scrollable Area -->
+<main class="flex-1 flex flex-col px-5 pb-24">
+<!-- Progress Bar -->
+<div class="flex flex-col gap-3 py-4">
+<div class="flex gap-6 justify-between items-baseline">
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-bold leading-normal">Стъпка 3 от 8</p>
+<span class="text-xs font-medium text-text-sub-light dark:text-text-sub-dark bg-primary/10 px-2 py-0.5 rounded-full">37%</span>
+</div>
+<div class="h-2.5 w-full rounded-full bg-[#e8cfd7] dark:bg-white/10 overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500 ease-out" style="width: 37%;"></div>
+</div>
+<p class="text-text-sub-light dark:text-text-sub-dark text-xs font-normal leading-normal italic text-right">Почти средата, не се отказвай 😉</p>
+</div>
+<!-- Header Title -->
+<div class="py-4">
+<h2 class="text-2xl md:text-3xl font-extrabold leading-tight tracking-tight text-center mb-1">Никой не съди, само събираме данни.</h2>
+<p class="text-center text-text-sub-light dark:text-text-sub-dark text-sm">Всички въпроси са по желание. Дейвид разбира.</p>
+</div>
+<!-- Form Fields -->
+<div class="flex flex-col gap-8 mt-4">
+<!-- Question 1: Relationship Status -->
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center px-1">
+<label class="text-base font-bold">Свободен електрон ли си?</label>
+<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark uppercase tracking-wider font-semibold bg-gray-100 dark:bg-white/5 px-2 py-1 rounded">Опция</span>
+</div>
+<div class="flex p-1 bg-white dark:bg-surface-dark rounded-full border border-gray-100 dark:border-white/5 shadow-sm">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="status" type="radio" value="yes"/>
+<div class="h-10 w-full rounded-full flex items-center justify-center text-sm font-medium text-text-sub-light dark:text-text-sub-dark transition-all duration-200 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md">
+                                Да
+                            </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="status" type="radio" value="no"/>
+<div class="h-10 w-full rounded-full flex items-center justify-center text-sm font-medium text-text-sub-light dark:text-text-sub-dark transition-all duration-200 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md">
+                                Не
+                            </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="status" type="radio" value="complicated"/>
+<div class="h-10 w-full rounded-full flex items-center justify-center text-sm font-medium text-text-sub-light dark:text-text-sub-dark transition-all duration-200 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md">
+                                Сложно е
+                            </div>
+</label>
+</div>
+</div>
+<!-- Question 2: Kids Counter -->
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center px-1">
+<label class="text-base font-bold">Имаш ли вече наследници?</label>
+<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark uppercase tracking-wider font-semibold bg-gray-100 dark:bg-white/5 px-2 py-1 rounded">Опция</span>
+</div>
+<div class="flex items-center justify-between bg-white dark:bg-surface-dark p-2 pr-4 rounded-full border border-gray-100 dark:border-white/5 shadow-sm">
+<button type="button" class="size-10 rounded-full flex items-center justify-center bg-background-light dark:bg-white/5 text-text-main-light dark:text-text-main-dark hover:bg-gray-200 dark:hover:bg-white/10 active:scale-95 transition-all" id="kids_decrease">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<input type="hidden" name="kids_count" id="kids_count" value="0"/>
+<span class="text-xl font-bold font-display w-12 text-center" id="kids_display">0</span>
+<button type="button" class="size-10 rounded-full flex items-center justify-center bg-primary text-white shadow-lg shadow-primary/30 hover:bg-primary/90 active:scale-95 transition-all" id="kids_increase">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+<!-- Question 3: Last Relationship Date -->
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center px-1">
+<label class="text-base font-bold">Кога приключи драмата?</label>
+<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark uppercase tracking-wider font-semibold bg-gray-100 dark:bg-white/5 px-2 py-1 rounded">Опция</span>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-sub-light dark:text-text-sub-dark">calendar_month</span>
+</div>
+<select class="appearance-none w-full bg-white dark:bg-surface-dark text-text-main-light dark:text-text-main-dark border border-gray-100 dark:border-white/5 rounded-2xl py-3.5 pl-12 pr-10 text-sm font-medium focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-shadow shadow-sm cursor-pointer" name="last_relationship_ended">
+<option disabled="" selected="" value="">Избери период...</option>
+<option value="1">Преди по-малко от месец (Опасно!)</option>
+<option value="2">Преди 1-3 месеца</option>
+<option value="3">Преди 4-6 месеца</option>
+<option value="4">Преди година+</option>
+<option value="5">Не помня, беше отдавна</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-sub-light dark:text-text-sub-dark">expand_more</span>
+</div>
+</div>
+<div class="flex gap-2 items-start px-1">
+<span class="material-symbols-outlined text-primary text-[16px] mt-0.5">info</span>
+<p class="text-xs text-text-sub-light dark:text-text-sub-dark leading-tight">
+                            Дейвид съветва: <span class="text-primary font-medium">Трябва да е минало време (мин. 4 месеца)</span>, за да е чист терена.
+                        </p>
+</div>
+</div>
+<!-- Question 4: Future Family Plans -->
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center px-1">
+<label class="text-base font-bold">Планове за малки Дейвид-чета?</label>
+<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark uppercase tracking-wider font-semibold bg-gray-100 dark:bg-white/5 px-2 py-1 rounded">Опция</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Option 1 -->
+<label class="cursor-pointer group">
+<input class="card-radio sr-only" name="family" type="radio" value="yes"/>
+<div class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white dark:bg-surface-dark border-2 border-transparent transition-all h-full shadow-sm hover:shadow-md">
+<div class="icon-box size-10 rounded-full bg-background-light dark:bg-white/5 flex items-center justify-center text-text-sub-light dark:text-text-sub-dark transition-colors">
+<span class="material-symbols-outlined">family_restroom</span>
+</div>
+<span class="text-sm font-bold text-center">Да, искам отбор</span>
+</div>
+</label>
+<!-- Option 2 -->
+<label class="cursor-pointer group">
+<input class="card-radio sr-only" name="family" type="radio" value="maybe"/>
+<div class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white dark:bg-surface-dark border-2 border-transparent transition-all h-full shadow-sm hover:shadow-md">
+<div class="icon-box size-10 rounded-full bg-background-light dark:bg-white/5 flex items-center justify-center text-text-sub-light dark:text-text-sub-dark transition-colors">
+<span class="material-symbols-outlined">diversity_1</span>
+</div>
+<span class="text-sm font-bold text-center">Само едно</span>
+</div>
+</label>
+<!-- Option 3 -->
+<label class="cursor-pointer group">
+<input class="card-radio sr-only" name="family" type="radio" value="no"/>
+<div class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white dark:bg-surface-dark border-2 border-transparent transition-all h-full shadow-sm hover:shadow-md">
+<div class="icon-box size-10 rounded-full bg-background-light dark:bg-white/5 flex items-center justify-center text-text-sub-light dark:text-text-sub-dark transition-colors">
+<span class="material-symbols-outlined">block</span>
+</div>
+<span class="text-sm font-bold text-center">Не, мерси</span>
+</div>
+</label>
+<!-- Option 4 -->
+<label class="cursor-pointer group">
+<input class="card-radio sr-only" name="family" type="radio" value="dunno"/>
+<div class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white dark:bg-surface-dark border-2 border-transparent transition-all h-full shadow-sm hover:shadow-md">
+<div class="icon-box size-10 rounded-full bg-background-light dark:bg-white/5 flex items-center justify-center text-text-sub-light dark:text-text-sub-dark transition-colors">
+<span class="material-symbols-outlined">question_mark</span>
+</div>
+<span class="text-sm font-bold text-center">Ще видим</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Footer Action -->
+<div class="fixed bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-10 pointer-events-none max-w-md mx-auto">
+<a href="code5.html" class="pointer-events-auto w-full h-14 bg-primary hover:bg-primary/90 active:scale-[0.98] rounded-full flex items-center justify-center gap-2 text-white shadow-xl shadow-primary/25 transition-all duration-300 group no-underline">
+<span class="text-base font-bold tracking-wide">Напред към неизвестното</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</body></html>

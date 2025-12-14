@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="light" lang="bg"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Дейвид търси жена - Стъпка 1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&amp;family=Noto+Sans:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f23674",
+                        "background-light": "#fcf8f9",
+                        "background-dark": "#221016",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2f1b22",
+                        "text-main-light": "#1c0d12",
+                        "text-main-dark": "#fcecee",
+                        "text-sec-light": "#9b4b65",
+                        "text-sec-dark": "#dcaebc",
+                        "primary-dim": "#e8cfd7",
+                        "primary-dim-dark": "#4a2430",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom range slider styling */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #f23674;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 2px 6px rgba(242, 54, 116, 0.4);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e8cfd7;
+            border-radius: 2px;
+        }
+        .dark input[type=range]::-webkit-slider-runnable-track {
+            background: #4a2430;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    .no-underline {
+      text-decoration: none;
+      display: block;
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-text-main-light dark:text-text-main-dark transition-colors duration-200">
+<script src="form-data-collector.js"></script>
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex items-center bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center justify-start text-text-main-light dark:text-text-main-dark cursor-pointer">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center truncate">
+                Дейвид търси жена
+            </h2>
+<div class="flex w-12 items-center justify-end">
+<button class="text-text-sec-light dark:text-text-sec-dark text-sm font-bold leading-normal tracking-[0.015em] shrink-0 hover:text-primary transition-colors">
+                    Help
+                </button>
+</div>
+</header>
+<!-- ProgressBar -->
+<div class="flex flex-col gap-3 px-6 pt-2 pb-6">
+<div class="flex gap-6 justify-between items-baseline">
+<p class="text-base font-bold leading-normal">Стъпка 1 от 8</p>
+<p class="text-primary text-sm font-bold">12%</p>
+</div>
+<div class="h-3 w-full rounded-full bg-primary-dim dark:bg-primary-dim-dark overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500 ease-out" style="width: 12.5%;"></div>
+</div>
+<p class="text-text-sec-light dark:text-text-sec-dark text-sm font-medium leading-normal italic text-right">
+                "Едва сега започваме..."
+            </p>
+</div>
+<!-- HeadlineText -->
+<div class="px-6 pb-2">
+<h1 class="tracking-tight text-[32px] font-extrabold leading-tight text-left text-primary mb-2">
+                Лична Информация
+            </h1>
+<p class="text-text-main-light dark:text-text-main-dark text-base font-normal leading-relaxed opacity-90">
+                Дай да видим дали ще си паснем. Всички полета са по желание, спокойно. Не сме в НАП.
+            </p>
+</div>
+<div class="h-6"></div>
+<!-- Form Content -->
+<div class="flex flex-col gap-6 px-6">
+<!-- Age Slider (Modified Component) -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-black/5 dark:border-white/5">
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-start gap-4">
+<label class="text-base font-bold leading-normal flex-1">
+                            Години
+                            <span class="block text-xs font-medium text-text-sec-light dark:text-text-sec-dark mt-1">
+                                (Силно препоръчително: 22-26, но сме гъвкави... донякъде)
+                            </span>
+</label>
+<span class="material-symbols-outlined text-primary/50">cake</span>
+</div>
+<div class="pt-4 pb-2">
+<!-- Age Input (Hidden for form submission) -->
+<input type="number" name="age" id="age" min="18" max="100" class="sr-only" />
+<!-- Visual representation of a range slider for specific age preference -->
+<div class="relative h-12 w-full select-none">
+<div class="absolute top-1/2 left-0 right-0 -translate-y-1/2 h-1.5 rounded-full bg-primary-dim dark:bg-primary-dim-dark"></div>
+<!-- Active Range Bar -->
+<div class="absolute top-1/2 left-[20%] right-[30%] -translate-y-1/2 h-1.5 rounded-full bg-primary opacity-30"></div>
+<!-- Recommended Range Bar (Stronger) -->
+<div class="absolute top-1/2 left-[35%] right-[55%] -translate-y-1/2 h-1.5 rounded-full bg-primary shadow-[0_0_10px_rgba(242,54,116,0.5)]"></div>
+<!-- Thumb 1 -->
+<div class="absolute top-1/2 left-[35%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group cursor-pointer" onclick="document.getElementById('age').value = 22">
+<div class="size-6 rounded-full bg-surface-light dark:bg-surface-dark border-4 border-primary shadow-md transition-transform group-hover:scale-110"></div>
+<span class="text-xs font-bold mt-1">22</span>
+</div>
+<!-- Thumb 2 -->
+<div class="absolute top-1/2 left-[45%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group cursor-pointer z-10" onclick="document.getElementById('age').value = 24">
+<div class="size-7 rounded-full bg-primary shadow-lg ring-4 ring-primary/20 transition-transform group-hover:scale-110"></div>
+<span class="text-sm font-bold text-primary -mt-8 mb-2 bg-surface-light dark:bg-surface-dark px-2 py-0.5 rounded-md shadow-sm">24</span>
+</div>
+<!-- Thumb 3 -->
+<div class="absolute top-1/2 left-[55%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group cursor-pointer" onclick="document.getElementById('age').value = 26">
+<div class="size-6 rounded-full bg-surface-light dark:bg-surface-dark border-4 border-primary shadow-md transition-transform group-hover:scale-110"></div>
+<span class="text-xs font-bold mt-1">26</span>
+</div>
+</div>
+<div class="flex justify-between text-[10px] font-medium text-text-sec-light dark:text-text-sec-dark mt-4 px-1 uppercase tracking-wider">
+<span>Твърде млада</span>
+<span>Златната среда</span>
+<span>Опитна</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Height Input -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-black/5 dark:border-white/5">
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-start gap-2">
+<label class="text-base font-bold leading-normal" for="height">
+                            Височина (см)
+                        </label>
+<span class="material-symbols-outlined text-primary/50">height</span>
+</div>
+<div class="relative group">
+<input class="w-full bg-background-light dark:bg-background-dark rounded-xl border-0 py-4 px-4 text-lg font-bold text-text-main-light dark:text-text-main-dark placeholder:text-text-sec-light/40 dark:placeholder:text-text-sec-dark/40 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-light dark:focus:ring-offset-background-dark transition-all" id="height" name="height" placeholder="165" type="number"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-text-sec-light dark:text-text-sec-dark font-medium">
+                            см
+                        </div>
+</div>
+<p class="text-xs font-medium text-text-sec-light dark:text-text-sec-dark leading-relaxed flex items-start gap-1.5">
+<span class="material-symbols-outlined text-sm shrink-0 mt-0.5">info</span>
+                        Надеждите са за под 165 см, но никой не е съвършен. Важното е да не ми гледаш темето.
+                    </p>
+</div>
+</div>
+<!-- Body Type Selection -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-sm border border-black/5 dark:border-white/5">
+<div class="flex justify-between items-center mb-4">
+<label class="text-base font-bold leading-normal">Телосложение</label>
+<span class="material-symbols-outlined text-primary/50">accessibility_new</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Option 1 -->
+<label class="relative flex items-center p-4 rounded-xl border-2 border-transparent bg-background-light dark:bg-background-dark cursor-pointer hover:bg-primary/5 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="peer sr-only" name="body_type" type="radio" value="sporty"/>
+<div class="flex-1">
+<div class="font-bold text-text-main-light dark:text-text-main-dark">Спортно / Слабо</div>
+<div class="text-xs text-text-sec-light dark:text-text-sec-dark mt-0.5">Фитнесът е втори дом</div>
+</div>
+<div class="size-6 rounded-full border-2 border-primary/30 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-white text-[16px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+<!-- Option 2 -->
+<label class="relative flex items-center p-4 rounded-xl border-2 border-transparent bg-background-light dark:bg-background-dark cursor-pointer hover:bg-primary/5 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="peer sr-only" name="body_type" type="radio" value="normal"/>
+<div class="flex-1">
+<div class="font-bold text-text-main-light dark:text-text-main-dark">Нормално</div>
+<div class="text-xs text-text-sec-light dark:text-text-sec-dark mt-0.5">Златната среда</div>
+</div>
+<div class="size-6 rounded-full border-2 border-primary/30 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-white text-[16px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+<!-- Option 3 -->
+<label class="relative flex items-center p-4 rounded-xl border-2 border-transparent bg-background-light dark:bg-background-dark cursor-pointer hover:bg-primary/5 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="peer sr-only" name="body_type" type="radio" value="other"/>
+<div class="flex-1">
+<div class="font-bold text-text-main-light dark:text-text-main-dark">Друго (изненадай ме)</div>
+<div class="text-xs text-text-sec-light dark:text-text-sec-dark mt-0.5">Красотата е в окото на гледащия</div>
+</div>
+<div class="size-6 rounded-full border-2 border-primary/30 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-white text-[16px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Sticky Footer -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-12 z-40 pointer-events-none">
+<div class="pointer-events-auto max-w-lg mx-auto">
+<a href="code3.html" class="group w-full h-14 bg-primary text-white rounded-full font-bold text-lg shadow-[0_8px_20px_-6px_rgba(242,54,116,0.5)] hover:shadow-[0_12px_25px_-8px_rgba(242,54,116,0.6)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 relative overflow-hidden no-underline">
+<span class="relative z-10">Напред</span>
+<span class="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+</a>
+<p class="text-center text-xs text-text-sec-light dark:text-text-sec-dark mt-3 font-medium opacity-70">
+                    Не се стягай, нищо не е задължително.
+                </p>
+</div>
+</div>
+</div>
+<!-- Decorative background blobs -->
+<div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[30%] rounded-full bg-primary/5 blur-[80px]"></div>
+<div class="absolute bottom-[-5%] left-[-10%] w-[60%] h-[40%] rounded-full bg-primary/5 blur-[100px]"></div>
+</div>
+</body></html>
